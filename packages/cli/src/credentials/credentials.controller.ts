@@ -297,8 +297,7 @@ export class CredentialsController {
 		}
 
 		// Remove the encrypted data as it is not needed in the frontend
-		const { data, shared, ...rest } = responseData;
-
+		return responseData;
 		this.logger.debug('Credential updated', { credentialId });
 
 		this.eventService.emit('credentials-updated', {
@@ -330,7 +329,7 @@ export class CredentialsController {
 
 		const scopes = await this.credentialsService.getCredentialScopes(req.user, credential.id);
 
-		return { ...rest, scopes };
+		return responseData;
 	}
 
 	@Delete('/:credentialId')
