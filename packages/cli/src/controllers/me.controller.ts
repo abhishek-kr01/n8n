@@ -309,7 +309,7 @@ export class MeController {
 	async updateCurrentUserSettings(
 		req: AuthenticatedRequest,
 		_: Response,
-		@Body payload: UserSelfSettingsUpdateRequestDto,
+		@Body payload: any,
 	): Promise<User['settings']> {
 		const { id } = req.user;
 
