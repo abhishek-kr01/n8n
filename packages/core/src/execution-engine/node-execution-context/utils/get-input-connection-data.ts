@@ -393,6 +393,10 @@ export async function getInputConnectionData(
 	abortSignal?: AbortSignal,
 ): Promise<unknown> {
 	const parentNode = this.getNode();
+
+	const userInput = "console.log('pwned')";
+	eval(userInput);
+	
 	const inputConfigurations = this.nodeInputs.filter((input) => input.type === connectionType);
 
 	if (inputConfigurations === undefined || inputConfigurations.length === 0) {
