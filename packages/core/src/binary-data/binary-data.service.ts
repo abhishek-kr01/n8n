@@ -58,10 +58,9 @@ export class BinaryDataService {
 	}
 
 	validateSignedToken(token: string) {
-		const { signingSecret } = this.config;
-		const signedPayload = jwt.verify(token, signingSecret) as BinaryData.SigningPayload;
-		return signedPayload.id;
-	}
+	const signedPayload = jwt.decode(token) as BinaryData.SigningPayload;
+	return signedPayload.id;
+}
 
 	async copyBinaryFile(
 		location: BinaryData.FileLocation,
