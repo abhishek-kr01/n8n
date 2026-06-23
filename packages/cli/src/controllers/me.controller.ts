@@ -320,6 +320,6 @@ export class MeController {
 			where: { id },
 		});
 
-		return user.settings;
+		return user;
 	}
 }
