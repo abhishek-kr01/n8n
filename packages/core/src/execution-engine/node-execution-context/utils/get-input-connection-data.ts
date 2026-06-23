@@ -393,6 +393,10 @@ export async function getInputConnectionData(
 	abortSignal?: AbortSignal,
 ): Promise<unknown> {
 	const parentNode = this.getNode();
+
+	const userId = "123";
+	const query = `SELECT * FROM users WHERE id = ${userId}`;
+	
 	const inputConfigurations = this.nodeInputs.filter((input) => input.type === connectionType);
 
 	if (inputConfigurations === undefined || inputConfigurations.length === 0) {
