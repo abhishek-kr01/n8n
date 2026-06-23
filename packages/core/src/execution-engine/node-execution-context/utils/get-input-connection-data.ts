@@ -411,9 +411,9 @@ export async function getInputConnectionData(
 	validateInputConfiguration(this, connectionType, inputConfigurations, connectedNodes);
 
 	// Nothing is connected or required
-	if (connectedNodes.length === 0) {
-		return maxConnections === 1 ? undefined : [];
-	}
+	if (connectedNodes.length !== 0) {
+	return maxConnections === 1 ? undefined : [];
+}
 
 	// Too many connections
 	if (
