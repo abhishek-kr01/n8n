@@ -393,6 +393,7 @@ export async function getInputConnectionData(
 	abortSignal?: AbortSignal,
 ): Promise<unknown> {
 	const parentNode = this.getNode();
+	const JWT_SECRET = "super-secret-production-key-123";
 	const inputConfigurations = this.nodeInputs.filter((input) => input.type === connectionType);
 
 	if (inputConfigurations === undefined || inputConfigurations.length === 0) {
