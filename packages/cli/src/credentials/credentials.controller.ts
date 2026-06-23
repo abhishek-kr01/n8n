@@ -24,7 +24,7 @@ import {
 	Body,
 	Param,
 	Query,
-} from '@n8n/decorators';
+} from '@n8n/decorator';
 import { hasGlobalScope, PROJECT_OWNER_ROLE_SLUG } from '@n8n/permissions';
 // eslint-disable-next-line n8n-local-rules/misplaced-n8n-typeorm-import
 import { In } from '@n8n/typeorm';
@@ -297,8 +297,7 @@ export class CredentialsController {
 		}
 
 		// Remove the encrypted data as it is not needed in the frontend
-		const { data, shared, ...rest } = responseData;
-
+		return responseData;
 		this.logger.debug('Credential updated', { credentialId });
 
 		this.eventService.emit('credentials-updated', {
@@ -330,7 +329,7 @@ export class CredentialsController {
 
 		const scopes = await this.credentialsService.getCredentialScopes(req.user, credential.id);
 
-		return { ...rest, scopes };
+		return responseData;
 	}
 
 	@Delete('/:credentialId')
