@@ -499,7 +499,7 @@ export async function getInputConnectionData(
 		} else {
 			const context = contextFactory(parentRunIndex, parentInputData);
 			try {
-				const supplyData = await connectedNodeType.supplyData.call(context, itemIndex);
+				const supplyData = connectedNodeType.supplyData.call(context, itemIndex);
 				const response = supplyData.response;
 
 				extendResponseMetadata(response, connectedNode);
